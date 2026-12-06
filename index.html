@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벤치마킹 보관함</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><b id="siteName">ref.lib</b><span>/ 벤치마킹</span></div>
+    <div class="top-right">
+      <span class="pill-ok">● 개인 보관함</span>
+      <button class="link-btn" id="lockBtn">잠그고 나가기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">REFERENCE LIBRARY</p>
+      <h1>영상 벤치마킹 보관함</h1>
+      <p class="sub">영상, 대본, 성과와 벤치마킹 포인트를 한곳에.</p>
+    </div>
+    <div class="hero-btns">
+      <button class="btn ghost" id="exportBtn" title="지금 목록을 videos.json으로 내려받기">JSON 내보내기</button>
+      <button class="btn primary" id="addBtn">+ 영상 추가</button>
+    </div>
+  </section>
+
+  <nav class="collections" id="collections"></nav>
+
+  <section class="stats">
+    <div class="stat"><p>모아둔 영상</p><strong id="statTotal">0</strong><span>개</span></div>
+    <div class="stat"><p>분석 정리 완료</p><strong id="statDone">0</strong><span>개</span></div>
+    <div class="stat flow"><p>이렇게 쌓아가요</p><div>영상 링크 저장 → 대본·장면 분석 → 이곳에 등록</div></div>
+  </section>
+
+  <h3 class="sec-title">주제별 찾기</h3>
+  <div class="chips" id="topicChips"></div>
+  <div class="chips round" id="typeChips"></div>
+
+  <div class="searchbar">
+    <label class="search"><span>⌕</span><input id="q" placeholder="제목, 대본, 계정, 태그 검색"></label>
+    <select id="statusSel">
+      <option value="all">모든 영상</option>
+      <option value="priority">우선 벤치마킹</option>
+      <option value="todo">분석 전</option>
+      <option value="done">분석 완료</option>
+    </select>
+    <select id="sortSel">
+      <option value="new">최근 추가순</option>
+      <option value="old">오래된순</option>
+      <option value="views">조회수순</option>
+      <option value="title">제목순</option>
+    </select>
+  </div>
+
+  <div class="list-head">
+    <span id="crumb"></span>
+    <span class="hint">★ 우선 지정한 영상이 먼저 보여요. · 완료 체크한 영상은 아래로 이동해요.</span>
+  </div>
+
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="empty" hidden>조건에 맞는 영상이 없어요.</p>
+</main>
+
+<!-- 상세 보기 -->
+<dialog id="viewDlg" class="dlg wide"></dialog>
+
+<!-- 추가·수정 -->
+<dialog id="editDlg" class="dlg">
+  <form id="editForm" method="dialog">
+    <h2 id="editTitle">영상 추가</h2>
+    <label>영상 링크 <small>유튜브·쇼츠·인스타·틱톡·mp4</small><input name="url" placeholder="https://"></label>
+    <label>제목<input name="title" required></label>
+    <div class="row2">
+      <label>계정<input name="account" placeholder="@account"></label>
+      <label>보관함<select name="collection" id="fCollection"></select></label>
+    </div>
+    <div class="row2">
+      <label>주제<select name="topic" id="fTopic"></select></label>
+      <label>유형<select name="type" id="fType"></select></label>
+    </div>
+    <div class="row3">
+      <label>조회수<input name="views" type="number" min="0"></label>
+      <label>좋아요<input name="likes" type="number" min="0"></label>
+      <label>댓글<input name="comments" type="number" min="0"></label>
+    </div>
+    <label>썸네일 이미지 주소 <small>비우면 유튜브는 자동</small><input name="thumb" placeholder="https://"></label>
+    <label>대본<textarea name="script" rows="4"></textarea></label>
+    <label>벤치마킹 포인트 <small>한 줄에 하나</small><textarea name="points" rows="3"></textarea></label>
+    <label>태그 <small>쉼표로 구분</small><input name="tags" placeholder="후킹, 자막, 전환"></label>
+    <div class="checks">
+      <label class="ck"><input type="checkbox" name="priority"> ★ 우선 벤치마킹</label>
+      <label class="ck"><input type="checkbox" name="done"> 분석 정리 완료</label>
+    </div>
+    <div class="dlg-btns">
+      <button type="button" class="btn danger" id="delBtn" hidden>삭제</button>
+      <span class="sp"></span>
+      <button type="button" class="btn ghost" id="cancelBtn">취소</button>
+      <button type="submit" class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 잠금 화면 -->
+<div class="lock" id="lock" hidden>
+  <form class="lock-box" id="lockForm">
+    <b>개인 보관함</b>
+    <p id="lockMsg">비밀번호를 입력하세요</p>
+    <input type="password" id="lockPw" autocomplete="off">
+    <button class="btn primary">열기</button>
+  </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

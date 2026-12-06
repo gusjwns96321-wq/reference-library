@@ -1,0 +1,43 @@
+{
+  "site": "ref.lib",
+  "updated": "2026-12-06T00:00:00.000Z",
+  "collections": ["릴스 벤치마킹", "UGC 광고 벤치마킹"],
+  "topics": ["영상편집·모션", "광고·제품연출", "스토리·감성", "정보·설명", "후킹·첫3초", "자막·디자인", "미분류"],
+  "types": ["설명·튜토리얼", "스토리형 AI 영상", "UGC·후기형"],
+  "videos": [
+    {
+      "id": "sample1",
+      "addedAt": "2026-12-06T09:00:00.000Z",
+      "collection": "릴스 벤치마킹",
+      "title": "(예시) 첫 3초에 가격 비교를 던지는 릴스",
+      "url": "",
+      "account": "@example",
+      "topic": "후킹·첫3초",
+      "type": "설명·튜토리얼",
+      "views": 125000, "likes": 3400, "comments": 210,
+      "thumb": "",
+      "script": "예시 대본입니다. 실제 영상을 추가한 뒤 이 항목은 삭제하세요.",
+      "points": ["첫 화면에 숫자 하나만 크게", "3초 안에 질문 던지기"],
+      "tags": ["예시", "후킹"],
+      "priority": true,
+      "done": false
+    },
+    {
+      "id": "sample2",
+      "addedAt": "2026-12-05T09:00:00.000Z",
+      "collection": "UGC 광고 벤치마킹",
+      "title": "(예시) 실사용 후기형 UGC 광고",
+      "url": "",
+      "account": "@example",
+      "topic": "광고·제품연출",
+      "type": "UGC·후기형",
+      "views": 48000, "likes": 900, "comments": 35,
+      "thumb": "",
+      "script": "",
+      "points": ["얼굴 정면 + 손에 든 제품", "자막은 화면 가운데 위"],
+      "tags": ["예시"],
+      "priority": false,
+      "done": true
+    }
+  ]
+}
